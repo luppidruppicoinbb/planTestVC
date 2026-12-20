@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planarity checker</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Planarity checker</h1>
+        <p class="sub">
+          Enter a graph. If it is planar you get a straight-line drawing without crossings;
+          if not, a Kuratowski subgraph (a subdivision of K<sub>5</sub> or K<sub>3,3</sub>) is highlighted.
+          Everything runs in your browser.
+        </p>
+      </header>
+
+      <section class="panel input">
+        <label for="edges">Edge list <span class="hint">one edge per line: <code>a b</code>, <code>a-b</code> or <code>a,b</code>; a lone name adds an isolated vertex; <code>#</code> starts a comment</span></label>
+        <textarea id="edges" spellcheck="false" rows="12"></textarea>
+        <div class="row">
+          <select id="preset" aria-label="Example graphs"></select>
+          <button id="run" class="primary">Check planarity</button>
+        </div>
+        <div class="row">
+          <label class="inline">n <input id="gen-n" type="number" min="3" max="200" value="14" /></label>
+          <button id="gen-planar">Random planar</button>
+          <label class="inline">m <input id="gen-m" type="number" min="1" max="2000" value="30" /></label>
+          <button id="gen-random">Random graph</button>
+        </div>
+      </section>
+
+      <section class="panel output">
+        <div id="status" class="status" role="status"></div>
+        <div id="details" class="details"></div>
+        <div class="canvas-wrap">
+          <svg id="svg" role="img" aria-label="Graph drawing"></svg>
+          <div class="zoom-controls">
+            <button id="zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button id="zoom-out" title="Zoom out" aria-label="Zoom out">&minus;</button>
+            <button id="zoom-reset" title="Reset view" aria-label="Reset view">Reset</button>
+          </div>
+        </div>
+        <p class="zoom-hint">Scroll to zoom · drag to pan · double-click to reset · pinch on touch screens</p>
+        <div class="row">
+          <label class="inline"><input id="labels" type="checkbox" checked /> vertex labels</label>
+          <label class="inline">node size <input id="node-size" type="range" min="30" max="300" step="10" value="100" /></label>
+          <button id="download">Download SVG</button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
