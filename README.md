@@ -65,9 +65,3 @@ stellated first to avoid degenerate drawings on graphs that are not 3-connected.
 - **Crossing minimization (planned):** planarization. Find a large planar subgraph (the DMP code
   already gives embeddings), insert each remaining edge along a shortest path in the dual graph, and
   replace every crossing by a dummy vertex. `layout.ts` can then draw the planarized graph.
-
-## Using OGDF
-
-OGDF is C++, so it can't be used from a static page directly. Options: compile it to WebAssembly
-with Emscripten (heavy, and OGDF is GPL-licensed), or use it offline to cross-check this
-implementation's answers on test graphs.
